@@ -1,0 +1,65 @@
+name: execution_tolerance_v1
+source_config: configs/latency_causal/quest.yaml
+output_root: outputs/latency_tolerance
+checkpoint_roots:
+  0: outputs/latency_causal/d0/seed_0/training
+  1: outputs/latency_tolerance/seed_1/training
+  2: outputs/latency_tolerance/seed_2/training
+tasks: [0, 2]
+delays: {0: 1, 2: 2}
+updates: [5, 10, 15, 20]
+first_state: 32
+state_count: 64
+horizon: 600
+deadlines: [128, 220, 300, 600]
+physical_gains: [0.8, 1.2]
+gpus: [0, 1, 2, 3]
+workers_per_gpu: 4
+resources:
+  task_memory_limit_mib: 18432
+  stop_threshold_mib: 17920
+  device_reserve_mib: 1024
+  poll_seconds: 0.5
+training:
+  seeds: [1, 2]
+  stop_after_updates: 20
+  recipe_updates: 30
+  boundary_wall_hours: 24
+  allocator_mib_per_rank: 16384
+  evaluation_updates: [0, 5, 10, 15, 20]
+  reset_observation_protocol: state_observation_v2
+feedback_response:
+  source_roots:
+    0: outputs/latency_followup/B_curve/task_0
+    2: outputs/latency_followup/B_curve/task_2
+  source_update: 5
+  receiver_updates: [5, 20]
+  source_first_state: 48
+  source_state_count: 16
+  precontact_lead_steps: 8
+  direction_steps: 4
+  perturbation_m: 0.004
+  response_steps: 64
+  contracts: [raw_relative, damped_contract, anchored_contract]
+async_wallclock:
+  checkpoint_updates: [5, 20]
+  first_state: 48
+  state_count: 16
+  gains: [1.0, 0.6]
+  lead_steps: 2
+  horizon: 600
+official:
+  oft_source_definition: outputs/latency_followup/OFT_confirm/definition.json
+  suites: [libero_spatial, libero_goal]
+  initial_states: 50
+  controls: [R0, C1, C2]
+  delays: [0, 2, 4]
+corrected:
+  oft_state_root: outputs/latency_tolerance/states_oft_parent_frame_v2
+  oft_confirm_count: 32
+  affected_tasks: [3, 4, 6, 7, 9]
+  state_root: outputs/latency_tolerance/states_parent_frame_v2
+  seed: 2026100501
+  screen_count: 0
+  confirm_count: 96
+  sampler_revision: parent_frame_v2

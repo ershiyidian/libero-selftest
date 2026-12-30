@@ -1,0 +1,59 @@
+name: base
+project_root: ..
+output_dir: outputs/base
+upstream_root: external/ript-vla
+libero_root: external/LIBERO
+cache_dir: cache
+suite: libero_spatial
+checkpoint_suite: libero_spatial
+checkpoints:
+  - name: sft
+    path: checkpoints/LIBERO_SPATIAL_sft.pth
+  - name: ript
+    path: checkpoints/LIBERO_SPATIAL_ript.pth
+task_ids: [0, 2]
+state_ids: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+repeats: 4
+seed: 314159
+horizon: 600
+settle_steps: 10
+control_hz: 20
+image_size: 128
+sampling:
+  temperature: 1.0
+  top_k: 5
+conditions:
+  - {name: nominal, friction_scale: 1.0, delay_steps: 0}
+  - {name: friction_low, friction_scale: 0.8, delay_steps: 0}
+  - {name: friction_high, friction_scale: 1.2, delay_steps: 0}
+  - {name: delay_one, friction_scale: 1.0, delay_steps: 1}
+  - {name: delay_two, friction_scale: 1.0, delay_steps: 2}
+interventions:
+  - {name: free, mode: none}
+video:
+  enabled: true
+  state_ids: [0, 1]
+  repeat_ids: [0]
+  stride: 2
+branch_distance_m: 0.01
+branch_window_steps: 12
+bootstrap_samples: 2000
+torch_threads: 2
+warmup_chunks: 2
+training:
+  checkpoint: sft
+  state_ids: [30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49]
+  updates: 15
+  groups_per_update: 4
+  rollouts_per_group: 8
+  epochs: 2
+  episodes_per_batch: 4
+  chunks_per_microbatch: 8
+  learning_rate: 0.000001
+  weight_decay: 0.0
+  clip_epsilon: 0.2
+  grad_clip: 1.0
+  kl_coefficient: 0.0
+  entropy_coefficient: 0.0
+  temperature: 1.0
+  save_every: 1

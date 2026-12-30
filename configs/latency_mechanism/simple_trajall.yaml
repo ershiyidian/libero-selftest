@@ -1,0 +1,9 @@
+base: configs/latency_next/simple_oft.yaml
+name: simple_sdpa_trajall_m1
+output_root: outputs/latency_mechanism/simple_sdpa_trajall
+seed: 20260925
+gpus: [0, 1]
+models:
+  ript: {backend: simple_oft, checkpoint: checkpoints/oft/simple_ript, dtype: bfloat16, unnorm_key: libero_10_no_noops, do_sample: false, temperature: 1.0}
+  sft: {backend: simple_oft, checkpoint: checkpoints/oft/simple_sft, dtype: bfloat16, unnorm_key: libero_10_no_noops, do_sample: false, temperature: 1.0}
+  sft_trajall: {backend: simple_oft, checkpoint: checkpoints/oft/simple_sft_trajall, dtype: bfloat16, unnorm_key: libero_10_no_noops, do_sample: false, temperature: 1.0}

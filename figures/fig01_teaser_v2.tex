@@ -1,0 +1,184 @@
+\documentclass{article}
+\pagestyle{empty}
+\usepackage[paperwidth=13.97cm, paperheight=4.44cm, margin=0pt]{geometry}
+\setlength{\topskip}{0pt}
+\setlength{\parindent}{0pt}
+\usepackage[T1]{fontenc}
+\renewcommand{\rmdefault}{ptm}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+
+\newcommand{\fTitle}{\fontsize{8.0}{9.0}\selectfont\bfseries}
+\newcommand{\fSub}{\fontsize{7.4}{8.4}\selectfont\bfseries}
+\newcommand{\fBody}{\fontsize{6.6}{7.8}\selectfont}
+
+\definecolor{blackc}{HTML}{000000}
+\definecolor{blueD}{HTML}{1D4ED8}
+\definecolor{blueL}{HTML}{EFF6FF}
+\definecolor{blueB}{HTML}{BFDBFE}
+\definecolor{greenD}{HTML}{15803D}
+\definecolor{greenL}{HTML}{F0FDF4}
+\definecolor{greenB}{HTML}{BBF7D0}
+\definecolor{redD}{HTML}{B91C1C}
+\definecolor{redL}{HTML}{FEF2F2}
+\definecolor{redB}{HTML}{FECACA}
+
+\begin{document}
+\noindent
+\begin{tikzpicture}[x=1cm, y=1cm, >=Stealth]
+  % Three equal outer RGB cards: y = [0.36, 4.30], Header y = [3.86, 4.30]
+  \fill[blueL, rounded corners=2.5pt] (0.01, 0.36) rectangle (4.48, 4.30);
+  \fill[blueD, rounded corners=2.5pt] (0.01, 3.86) rectangle (4.48, 4.30);
+  \fill[blueD] (0.01, 3.86) rectangle (4.48, 4.00);
+  \draw[blueB, line width=0.65pt, rounded corners=2.5pt] (0.01, 0.36) rectangle (4.48, 4.30);
+  \node[anchor=west, font=\fTitle, text=white] at (0.16, 4.08) {Delayed execution};
+  \node[anchor=east, font=\fSub, text=white]   at (4.34, 4.08) {\S3};
+
+  \fill[greenL, rounded corners=2.5pt] (4.75, 0.36) rectangle (9.22, 4.30);
+  \fill[greenD, rounded corners=2.5pt] (4.75, 3.86) rectangle (9.22, 4.30);
+  \fill[greenD] (4.75, 3.86) rectangle (9.22, 4.00);
+  \draw[greenB, line width=0.65pt, rounded corners=2.5pt] (4.75, 0.36) rectangle (9.22, 4.30);
+  \node[anchor=west, font=\fTitle, text=white] at (4.90, 4.08) {Contact-induced stall};
+  \node[anchor=east, font=\fSub, text=white]   at (9.08, 4.08) {\S4--\S5};
+
+  \fill[redL, rounded corners=2.5pt] (9.49, 0.36) rectangle (13.96, 4.30);
+  \fill[redD, rounded corners=2.5pt] (9.49, 3.86) rectangle (13.96, 4.30);
+  \fill[redD] (9.49, 3.86) rectangle (13.96, 4.00);
+  \draw[redB, line width=0.65pt, rounded corners=2.5pt] (9.49, 0.36) rectangle (13.96, 4.30);
+  \node[anchor=west, font=\fTitle, text=white] at (9.64, 4.08) {Obstructed approach};
+  \node[anchor=east, font=\fSub, text=white]   at (13.82, 4.08) {\S6};
+
+  % ==================== UNIFIED VISUAL BAND: y = [2.24, 3.72] (h = 1.48 cm) ====================
+  % (a) Miss -> Grasp with explicit causal transition arrow!
+  \begin{scope}
+    \clip[rounded corners=1.2pt] (0.16, 2.24) rectangle (1.96, 3.72);
+    \node[anchor=center, inner sep=0pt] at (1.06, 2.98)
+      {\includegraphics[height=1.50cm]{teaser_assets/bowl_raw.png}};
+  \end{scope}
+  \draw[redD, line width=0.75pt, rounded corners=1.2pt] (0.16, 2.24) rectangle (1.96, 3.72);
+  \node[anchor=north west, fill=white, fill opacity=0.88, text opacity=1,
+        inner xsep=2.2pt, inner ysep=0.8pt, font=\fBody\bfseries, text=redD]
+    at (0.21, 3.67) {Miss};
+
+  % Causal arrow between Miss and Grasp
+  \draw[blueD, line width=1.15pt, -{Stealth[length=4.0pt, width=3.0pt]}]
+    (2.02, 2.98) -- (2.46, 2.98);
+
+  \begin{scope}
+    \clip[rounded corners=1.2pt] (2.52, 2.24) rectangle (4.32, 3.72);
+    \node[anchor=center, inner sep=0pt] at (3.42, 2.98)
+      {\includegraphics[height=1.50cm]{teaser_assets/bowl_gated.png}};
+  \end{scope}
+  \draw[greenD, line width=0.75pt, rounded corners=1.2pt] (2.52, 2.24) rectangle (4.32, 3.72);
+  \node[anchor=north west, fill=white, fill opacity=0.88, text opacity=1,
+        inner xsep=2.2pt, inner ysep=0.8pt, font=\fBody\bfseries, text=greenD]
+    at (2.57, 3.67) {Grasp};
+
+  % (b) Drawer contact visual
+  \begin{scope}
+    \clip[rounded corners=1.2pt] (4.92, 2.24) rectangle (9.05, 3.72);
+    \node[anchor=center, inner sep=0pt] at (6.985, 2.98)
+      {\includegraphics[width=4.14cm]{teaser_assets/drawer_contact.png}};
+  \end{scope}
+  \draw[greenD, line width=0.65pt, rounded corners=1.2pt] (4.92, 2.24) rectangle (9.05, 3.72);
+  \fill[white] (6.36, 3.00) circle (2.3pt);
+  \fill[redD]  (6.36, 3.00) circle (1.5pt);
+  \draw[white, line width=2.2pt, -{Stealth[length=4.0pt, width=3.2pt]}] (6.72, 2.94) -- (7.80, 2.72);
+  \draw[blueD, line width=1.2pt, -{Stealth[length=3.6pt, width=2.8pt]}] (6.72, 2.94) -- (7.80, 2.72);
+  \node[anchor=south west, fill=white, fill opacity=0.88, text opacity=1,
+        inner xsep=2.2pt, inner ysep=0.8pt, font=\fBody\bfseries, text=redD]
+    at (4.97, 2.29) {Joint locked};
+  \node[anchor=south east, fill=white, fill opacity=0.88, text opacity=1,
+        inner xsep=2.2pt, inner ysep=0.8pt, font=\fBody\bfseries, text=blueD]
+    at (9.00, 2.29) {Wrist moves};
+
+  % (c) Bowl schematic
+  \coordinate (C) at (11.72, 3.00);
+  \fill[redB!75]
+    ($(C)+(132:0.35)$) arc[start angle=132, end angle=228, radius=0.35]
+    -- ($(C)+(228:0.63)$) arc[start angle=228, end angle=132, radius=0.63]
+    -- cycle;
+  \draw[redD, line width=0.65pt, densely dashed]
+    ($(C)+(132:0.35)$) arc[start angle=132, end angle=228, radius=0.35]
+    -- ($(C)+(228:0.63)$) arc[start angle=228, end angle=132, radius=0.63]
+    -- cycle;
+
+  \fill[white] (C) circle (0.35);
+  \draw[blackc, line width=0.65pt] (C) circle (0.35);
+  \draw[blackc!45, line width=0.45pt] (C) circle (0.18);
+  \node[anchor=center, font=\fBody, text=blackc] at (C) {Bowl};
+
+  \coordinate (S) at (11.72, 2.40);
+  \fill[blackc] (S) circle (1.5pt);
+  \node[anchor=north, inner sep=1pt, font=\fBody\bfseries, text=blackc] at (11.72, 2.38) {Start};
+
+  \coordinate (X) at (11.24, 3.00);
+  \draw[blackc, line width=0.9pt, densely dashed]
+    (S) .. controls (11.38, 2.52) and (11.22, 2.75) .. (X);
+  \draw[redD, line width=1.15pt, line cap=round]
+    ($(X)+(-0.06,-0.06)$) -- ($(X)+(0.06,0.06)$)
+    ($(X)+(-0.06,0.06)$) -- ($(X)+(0.06,-0.06)$);
+
+  \coordinate (H) at (12.28, 3.00);
+  \coordinate (G) at (11.98, 3.52);
+  \draw[blueD, line width=1.25pt]
+    (S) .. controls (12.06, 2.52) and (12.28, 2.72) .. (H);
+  \draw[greenD, line width=1.25pt, -{Stealth[length=3.8pt, width=2.8pt]}]
+    (H) .. controls (12.28, 3.26) and (12.18, 3.44) .. (G);
+  \fill[white] (H) circle (1.9pt);
+  \fill[blueD] (H) circle (1.3pt);
+
+  \node[anchor=east, align=right, inner sep=1pt, font=\fBody\bfseries, text=redD]  at (10.94, 3.24) {Obstructed\\flank};
+  \node[anchor=east, inner sep=1pt, font=\fBody, text=blackc]                      at (11.10, 2.54) {Preferred};
+  \node[anchor=west, align=left, inner sep=1pt, font=\fBody\bfseries, text=blueD]  at (12.40, 2.78) {Detour\\prefix};
+  \node[anchor=west, align=left, inner sep=1pt, font=\fBody\bfseries, text=greenD] at (12.40, 3.34) {Original\\policy};
+  \node[anchor=south, inner sep=1pt, font=\fBody\bfseries, text=greenD]            at (11.72, 3.50) {Goal};
+
+  % ==================== CAUSAL TRANSITION ARROWS: VISUAL -> DECISION FIX ====================
+  \draw[blueD, line width=0.85pt, -{Stealth[length=3.6pt, width=2.8pt]}] (2.245, 2.15) -- (2.245, 1.82);
+  \draw[greenD, line width=0.85pt, -{Stealth[length=3.6pt, width=2.8pt]}] (6.985, 2.15) -- (6.985, 1.82);
+  \draw[redD, line width=0.85pt, -{Stealth[length=3.6pt, width=2.8pt]}] (11.725, 2.15) -- (11.725, 1.82);
+
+  % ==================== UNIFIED DECISION TAKEAWAY BAND (EXACT SAME BASELINES!) ====================
+  % Card (a)
+  \fill[redD] (0.23, 1.56) circle (0.10);
+  \draw[white, line width=0.8pt] (0.185, 1.515) -- (0.275, 1.605) (0.185, 1.605) -- (0.275, 1.515);
+  \node[anchor=west, inner xsep=1pt, font=\fBody\bfseries, text=redD]   at (0.39, 1.56) {Outdated action targets};
+  \node[anchor=west, inner xsep=1pt, font=\fBody, text=blackc]          at (0.39, 1.28) {Prefix removal depletes the queue};
+
+  \fill[greenD] (0.23, 0.88) circle (0.10);
+  \draw[white, line width=0.8pt] (0.18, 0.88) -- (0.22, 0.84) -- (0.285, 0.92);
+  \node[anchor=west, inner xsep=1pt, font=\fBody\bfseries, text=blueD]  at (0.39, 0.88) {Correct wrist targets};
+  \node[anchor=west, inner xsep=1pt, font=\fBody, text=blackc]          at (0.39, 0.60) {Retain the full action sequence};
+
+  % Card (b)
+  \fill[redD] (4.97, 1.56) circle (0.10);
+  \draw[white, line width=0.8pt] (4.925, 1.515) -- (5.015, 1.605) (4.925, 1.605) -- (5.015, 1.515);
+  \node[anchor=west, inner xsep=1pt, font=\fBody\bfseries, text=redD]   at (5.13, 1.56) {Time-based prefix selection};
+  \node[anchor=west, inner xsep=1pt, font=\fBody, text=blackc]          at (5.13, 1.28) {Removes the initial recovery lift};
+
+  \fill[greenD] (4.97, 0.88) circle (0.10);
+  \draw[white, line width=0.8pt] (4.92, 0.88) -- (4.96, 0.84) -- (5.025, 0.92);
+  \node[anchor=west, inner xsep=1pt, font=\fBody\bfseries, text=greenD] at (5.13, 0.88) {Select the prefix using wrist motion};
+  \node[anchor=west, inner xsep=1pt, font=\fBody, text=blackc]          at (5.13, 0.60) {Replan and retain the recovery prefix};
+
+  % Card (c)
+  \fill[redD] (9.71, 1.56) circle (0.10);
+  \draw[white, line width=0.8pt] (9.665, 1.515) -- (9.755, 1.605) (9.665, 1.605) -- (9.755, 1.515);
+  \node[anchor=west, inner xsep=1pt, font=\fBody\bfseries, text=redD]   at (9.87, 1.56) {Concentrated opening distribution};
+  \node[anchor=west, inner xsep=1pt, font=\fBody, text=blackc]          at (9.87, 1.28) {Repeats the obstructed approach};
+
+  \fill[greenD] (9.71, 0.88) circle (0.10);
+  \draw[white, line width=0.8pt] (9.66, 0.88) -- (9.70, 0.84) -- (9.765, 0.92);
+  \node[anchor=west, inner xsep=1pt, font=\fBody\bfseries, text=blueD]  at (9.87, 0.88) {Change the initial approach};
+  \node[anchor=west, inner xsep=1pt, font=\fBody, text=blackc]          at (9.87, 0.60) {Resume the original policy after the detour};
+
+  % Bottom sub-labels strictly on one baseline
+  \node[anchor=base, font=\fSub, text=blackc] at (2.245, 0.08) {(a) Delayed approach};
+  \node[anchor=base, font=\fSub, text=blackc] at (6.985, 0.08) {(b) Contact stall};
+  \node[anchor=base, font=\fSub, text=blackc] at (11.725, 0.08) {(c) Obstructed approach};
+\end{tikzpicture}
+\end{document}

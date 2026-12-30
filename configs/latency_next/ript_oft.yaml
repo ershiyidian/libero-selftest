@@ -1,0 +1,58 @@
+name: ript_oft_latency
+family: oft
+base_config: configs/base.yaml
+output_root: outputs/latency_next/ript_oft
+state_root: outputs/latency_next/unused_oft_states
+seed: 20260925
+horizon: 600
+image_size: 256
+settle_steps: 10
+benchmark_states: [0,1,2,3,4,5,6,7]
+oft_code_root: external/openvla-oft
+ript_code_root: external/ript-vla
+tasks:
+  - {suite: libero_spatial, task_id: 0, role: primary}
+  - {suite: libero_spatial, task_id: 1, role: primary}
+  - {suite: libero_spatial, task_id: 2, role: primary}
+  - {suite: libero_spatial, task_id: 3, role: primary}
+  - {suite: libero_spatial, task_id: 4, role: primary}
+  - {suite: libero_spatial, task_id: 5, role: primary}
+  - {suite: libero_spatial, task_id: 6, role: primary}
+  - {suite: libero_spatial, task_id: 7, role: primary}
+  - {suite: libero_spatial, task_id: 8, role: primary}
+  - {suite: libero_spatial, task_id: 9, role: primary}
+models:
+  ript:
+    backend: ript_oft
+    checkpoint: checkpoints/oft/spatial_sft
+    scale_head: checkpoints/oft/ript_assets/openvla_oft/scale_header/LIBERO_SPATIAL_scale_header.pth
+    adapter: checkpoints/oft/ript_assets/openvla_oft/ript_adaptors/LIBERO_SPATIAL_lora
+    lora_rank: 32
+    dtype: bfloat16
+    laplace_sampling: false
+    scale_factor: 1.0
+  sft:
+    backend: ript_oft
+    checkpoint: checkpoints/oft/spatial_sft
+    scale_head: checkpoints/oft/ript_assets/openvla_oft/scale_header/LIBERO_SPATIAL_scale_header.pth
+    adapter: null
+    lora_rank: 32
+    dtype: bfloat16
+    laplace_sampling: false
+    scale_factor: 1.0
+downloads:
+  - repo: moojink/openvla-7b-oft-finetuned-libero-spatial
+    revision: main
+    local_dir: checkpoints/oft/spatial_sft
+    patterns: ['*']
+    required: [config.json, dataset_statistics.json, model.safetensors.index.json]
+  - repo: tanshh97/RIPT_VLA
+    revision: main
+    local_dir: checkpoints/oft/ript_assets
+    patterns:
+      - openvla_oft/scale_header/LIBERO_SPATIAL_scale_header.pth
+      - openvla_oft/ript_adaptors/LIBERO_SPATIAL_lora/*
+    required:
+      - openvla_oft/scale_header/LIBERO_SPATIAL_scale_header.pth
+      - openvla_oft/ript_adaptors/LIBERO_SPATIAL_lora/adapter_config.json
+      - openvla_oft/ript_adaptors/LIBERO_SPATIAL_lora/openvla_headers.pt

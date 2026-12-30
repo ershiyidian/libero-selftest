@@ -1,0 +1,3 @@
+extends: base.yaml
+name: study_native
+output_dir: outputs/study_native

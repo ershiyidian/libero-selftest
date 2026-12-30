@@ -1,0 +1,11 @@
+extends: train.yaml
+name: training_smoke
+output_dir: outputs/training_smoke
+horizon: 32
+training:
+  updates: 1
+  groups_per_update: 2
+  rollouts_per_group: 2
+  epochs: 1
+  episodes_per_batch: 2
+  chunks_per_microbatch: 2

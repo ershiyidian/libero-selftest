@@ -1,0 +1,12 @@
+extends: base.yaml
+name: smoke
+output_dir: outputs/smoke
+state_ids: [29]
+task_ids: [0]
+repeats: 1
+horizon: 64
+conditions:
+  - {name: nominal, friction_scale: 1.0, delay_steps: 0}
+video:
+  state_ids: [29]
+bootstrap_samples: 100

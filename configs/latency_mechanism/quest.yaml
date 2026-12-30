@@ -1,0 +1,12 @@
+base: configs/latency_next/quest.yaml
+name: contact_latency_m1
+output_root: outputs/latency_mechanism/study_m1
+state_root: outputs/latency_mechanism/initial_states_m1
+seed: 20260927
+screen_count: 64
+confirm_count: 96
+gpus: [0, 1]
+tasks:
+  - {suite: libero_spatial, task_id: 0, role: primary, contact_target: null}
+  - {suite: libero_spatial, task_id: 2, role: primary, contact_target: null}
+  - {suite: libero_goal, task_id: 5, role: control, contact_target: null}

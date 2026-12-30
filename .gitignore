@@ -1,0 +1,56 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# ML artifacts and local datasets
+checkpoints/
+outputs/
+logs/
+cache/
+data/libero-selftest/
+*.hdf5
+*.h5
+*.npz
+*.npy
+*.safetensors
+*.pth
+*.pt
+*.ckpt
+*.bin
+
+# LaTeX build files
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.out
+*.synctex.gz
+*.toc
+
+# IDE and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local agent/workflow artifacts
+.quaymesh/
+.taskquay/
+.codex*
+AGENTS.md
+Todo.md

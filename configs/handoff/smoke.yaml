@@ -1,0 +1,17 @@
+output_root: outputs/handoff_support/smoke_h1
+base_config: configs/feedback_revision/pilot.yaml
+suites: [libero_goal]
+train_states: [20]
+val_states: [28]
+eval_states: [8]
+cut_step: 16
+correction_chunks: 1
+continuation_chunks: 2
+delay_steps: 0
+eval_delay_steps: 2
+repeats: 1
+seed: 20260923
+horizon: 160
+student_policy: ript
+teacher_policy: sft
+require_matched_quota: true

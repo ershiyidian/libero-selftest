@@ -1,0 +1,17 @@
+# Core dependencies
+numpy>=1.24
+scipy>=1.10
+matplotlib>=3.7
+Pillow>=10.0
+h5py>=3.9
+PyYAML>=6.0
+pandas>=2.0
+pyarrow>=14.0
+tqdm>=4.65
+psutil>=5.9
+huggingface_hub>=0.23
+
+# Deep learning and simulation
+torch>=2.2
+mujoco>=3.0
+robosuite

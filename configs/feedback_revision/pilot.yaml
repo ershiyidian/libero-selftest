@@ -1,0 +1,72 @@
+output_root: "outputs/feedback_revision"
+base_config: "configs/base.yaml"
+offset_delta: 0.01
+displacement_axis: [0.0, 1.0, 0.0]
+points: [-2, -1, 0, 1, 2]
+cut_step: 32
+pause_steps: 0
+delay_steps: 2
+repeats: 2
+seed: 20260922
+horizon: 600
+teacher_choice: "sft"
+
+train_states: [20, 21, 22, 23, 24, 25, 26, 27]
+val_states: [28, 29, 30, 31]
+eval_states: [8, 9, 10, 11, 12, 13, 14, 15]
+
+eval_conditions:
+  - "native"
+  - "continuous_100ms"
+  - "x_minus"
+  - "x_plus"
+
+eval_policies:
+  - "ript"
+  - "sft"
+  - "short"
+  - "TT"
+  - "BT"
+  - "center_transfer"
+  - "TT_matched"
+
+train_histories_per_state: 2
+validation_histories_per_state: 1
+teacher_suffix_repeats: 2
+appearance_factor: 0.7
+eval_displacement: 0.015
+training:
+  updates: 200
+  batch_size: 8
+  learning_rate: 0.00001
+  lambda_anchor: 0.1
+  beta_contrast: 0.1
+  lambda_appearance: 0.1
+  data_seed: 1
+  positions: all
+  context_mode: none
+
+suites:
+  - name: "libero_goal"
+    task_id: 5
+    task_name: "push_the_plate_to_the_front_of_the_stove"
+    object: "plate_1"
+    checkpoints:
+      ript: "checkpoints/LIBERO_GOAL_ript.pth"
+      sft: "checkpoints/LIBERO_GOAL_sft.pth"
+      short: "checkpoints/restored_v10_goal_short_seed000.pth"
+    sources:
+      train: "outputs/v10/sources_goal_train"
+      validation: "outputs/v10/sources_goal_validation"
+
+  - name: "libero_spatial"
+    task_id: 0
+    task_name: "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate"
+    object: "akita_black_bowl_1"
+    checkpoints:
+      ript: "checkpoints/LIBERO_SPATIAL_ript.pth"
+      sft: "checkpoints/LIBERO_SPATIAL_sft.pth"
+      short: "checkpoints/restored_v9_last4_seed000.pth"
+    sources:
+      train: "outputs/v7/sources_spatial_train"
+      validation: "outputs/v7/sources_spatial_validation"

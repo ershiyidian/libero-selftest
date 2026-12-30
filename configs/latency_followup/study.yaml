@@ -1,0 +1,108 @@
+version: 1
+project_root: .
+seed: 2026100309
+state_roots:
+  quest: outputs/latency_followup/states_quest_f1
+  oft: outputs/latency_followup/states_oft_f1
+source_config: configs/latency_causal/quest.yaml
+candidate: XYZMID_ROT06
+budget:
+  target_allocated_gpu_hours: 96
+  new_training_runs: 0
+resources:
+  gpu_ids: [0, 1, 2, 3]
+  workers_per_gpu_quest: 4
+  workers_per_gpu_oft: 1
+  task_memory_limit_mib: 18432
+  stop_threshold_mib: 17920
+  external_expected_mib: 4096
+  device_reserve_mib: 1024
+  quest_allocator_limit_mib_per_worker: 3072
+  oft_allocator_limit_mib_per_worker: 18432
+  cpu_threads_per_worker: 1
+  poll_seconds: 0.5
+selection:
+  delay_candidates: [1, 2]
+  sft_rate_band: [0.60, 0.85]
+  sft_target_rate: 0.725
+  use_public_ript_gap: false
+  min_gain_over_each_strong_baseline_pp: 5.0
+  max_native_loss_pp: 3.0
+  required_positive_fraction_of_task_model_cells: 0.6666666667
+stages:
+  A_pair:
+    condition: unconditional_after_live_P0_and_physical_integration
+    tasks:
+      - {suite: libero_spatial, id: 0}
+      - {suite: libero_spatial, id: 2}
+    models: [sft, ript]
+    states: 96
+    state_split: followup_screen_new
+    controls: [R0, GLOBAL06, ISSUED, ISSUED_ROT06, XYZMID, XYZMID_ROT06]
+    delays: [0, 2, 4]
+    horizon: 600
+  A_confirm:
+    condition: full_suite_baselines_always_candidate_only_if_eligible
+    tasks:
+      - {suite: libero_spatial, id: 0}
+      - {suite: libero_spatial, id: 1}
+      - {suite: libero_spatial, id: 2}
+      - {suite: libero_spatial, id: 3}
+      - {suite: libero_spatial, id: 4}
+      - {suite: libero_spatial, id: 5}
+      - {suite: libero_spatial, id: 6}
+      - {suite: libero_spatial, id: 7}
+      - {suite: libero_spatial, id: 8}
+      - {suite: libero_spatial, id: 9}
+      - {suite: libero_goal, id: 0}
+      - {suite: libero_goal, id: 1}
+      - {suite: libero_goal, id: 2}
+      - {suite: libero_goal, id: 3}
+      - {suite: libero_goal, id: 4}
+      - {suite: libero_goal, id: 5}
+      - {suite: libero_goal, id: 6}
+      - {suite: libero_goal, id: 7}
+      - {suite: libero_goal, id: 8}
+      - {suite: libero_goal, id: 9}
+    models: [sft, ript]
+    states: 96
+    state_split: followup_confirm_new
+    controls: [R0, GLOBAL06, ISSUED, CANDIDATE]
+    delays: [0, 2, 4]
+    horizon: 600
+  OFT_confirm:
+    condition: after_correct_loading_and_clean_issued_rotation_pair_smoke
+    tasks:
+      - {suite: libero_spatial, id: 0}
+      - {suite: libero_spatial, id: 1}
+      - {suite: libero_spatial, id: 2}
+      - {suite: libero_spatial, id: 3}
+      - {suite: libero_spatial, id: 4}
+      - {suite: libero_spatial, id: 5}
+      - {suite: libero_spatial, id: 6}
+      - {suite: libero_spatial, id: 7}
+      - {suite: libero_spatial, id: 8}
+      - {suite: libero_spatial, id: 9}
+    models: [sft, ript]
+    states: 32
+    state_split: followup_oft_new
+    controls: [R0, GLOBAL06, ISSUED, ISSUED_ROT06]
+    delays: [0, 2, 4]
+    horizon: 600
+  B_checkpoints:
+    condition: after_P0_delay_choice_and_checkpoint_inventory
+    tasks: [0, 2]
+    updates: [5, 10, 15, 20]
+    states: 64
+    controls: [R0]
+  Simple_native:
+    condition: independent_author_entrypoint_only
+    tasks: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    models: [sft, ript]
+    states: 5
+  B_bridge:
+    condition: same_screen_states_actual_training_versus_existing_interpolation
+    task: 2
+    update: 20
+    states: 32
+    delays: [2, 4]

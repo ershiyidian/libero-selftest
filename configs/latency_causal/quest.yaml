@@ -1,0 +1,28 @@
+base: configs/latency_next/quest.yaml
+name: causal_rotation_c1
+output_root: outputs/latency_causal/study_c1
+state_root: outputs/latency_causal/initial_states_c1
+seed: 2026092907
+screen_count: 32
+confirm_count: 96
+workers_per_gpu: 4
+torch_threads: 1
+gpus: [0, 1]
+tasks:
+  - {suite: libero_spatial, task_id: 0, role: primary}
+  - {suite: libero_spatial, task_id: 1, role: control}
+  - {suite: libero_spatial, task_id: 2, role: primary}
+  - {suite: libero_spatial, task_id: 3, role: control}
+  - {suite: libero_spatial, task_id: 4, role: control}
+  - {suite: libero_spatial, task_id: 5, role: control}
+  - {suite: libero_spatial, task_id: 6, role: control}
+  - {suite: libero_spatial, task_id: 7, role: control}
+  - {suite: libero_spatial, task_id: 8, role: control}
+  - {suite: libero_spatial, task_id: 9, role: control}
+d0_seeds: [0, 1]
+d0_updates: [0, 5, 10, 15, 20, 25, 30]
+d0_large_updates: [0, 15, 30]
+d0_large_states: 64
+d0_small_states: 32
+native_suite_states: 16
+native_tolerance_pp: 5

@@ -1,0 +1,5 @@
+base: configs/latency_next/simple_oft.yaml
+name: simple_sdpa_m1
+output_root: outputs/latency_mechanism/simple_sdpa
+seed: 20260925
+gpus: [0, 1]

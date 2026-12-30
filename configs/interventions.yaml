@@ -1,0 +1,9 @@
+extends: probe_confirmation.yaml
+name: interventions
+output_dir: outputs/interventions
+candidate_file: cache/candidates/confirmation.json
+repeats: 8
+interventions:
+  - {name: free, mode: none}
+  - {name: first_argmax, mode: first_argmax}
+  - {name: candidate_0, mode: first_candidate, candidate_rank: 0}

@@ -1,0 +1,120 @@
+project_root: ../..
+output_dir: outputs/v2/contrasts/component_delay
+bootstrap_samples: 10000
+seed: 917
+require_initial_arrays: true
+task_ids:
+- 0
+- 2
+state_ids:
+- 0
+- 1
+- 2
+- 3
+- 4
+- 5
+- 6
+- 7
+repeat_ids:
+- 0
+- 1
+- 2
+- 3
+- 4
+- 5
+- 6
+- 7
+cells:
+  sft_nominal:
+    run: outputs/interventions
+    where:
+      checkpoint: sft
+      condition: nominal
+      intervention: free
+  sft_delay_two:
+    run: outputs/v2/interventions_delay2
+    where:
+      checkpoint: sft
+      condition: delay_two
+      intervention: free
+  sft_arm_delay:
+    run: outputs/v2/component_delay
+    where:
+      checkpoint: sft
+      condition: arm_delay
+      intervention: free
+  sft_gripper_delay:
+    run: outputs/v2/component_delay
+    where:
+      checkpoint: sft
+      condition: gripper_delay
+      intervention: free
+  ript_nominal:
+    run: outputs/interventions
+    where:
+      checkpoint: ript
+      condition: nominal
+      intervention: free
+  ript_delay_two:
+    run: outputs/v2/interventions_delay2
+    where:
+      checkpoint: ript
+      condition: delay_two
+      intervention: free
+  ript_arm_delay:
+    run: outputs/v2/component_delay
+    where:
+      checkpoint: ript
+      condition: arm_delay
+      intervention: free
+  ript_gripper_delay:
+    run: outputs/v2/component_delay
+    where:
+      checkpoint: ript
+      condition: gripper_delay
+      intervention: free
+contrasts:
+- name: sft_delay_two_minus_nominal
+  coefficients:
+    sft_delay_two: 1
+    sft_nominal: -1
+- name: sft_arm_delay_minus_nominal
+  coefficients:
+    sft_arm_delay: 1
+    sft_nominal: -1
+- name: sft_gripper_delay_minus_nominal
+  coefficients:
+    sft_gripper_delay: 1
+    sft_nominal: -1
+- name: sft_arm_gripper_interaction
+  coefficients:
+    sft_delay_two: 1
+    sft_nominal: 1
+    sft_arm_delay: -1
+    sft_gripper_delay: -1
+- name: ript_delay_two_minus_nominal
+  coefficients:
+    ript_delay_two: 1
+    ript_nominal: -1
+- name: ript_arm_delay_minus_nominal
+  coefficients:
+    ript_arm_delay: 1
+    ript_nominal: -1
+- name: ript_gripper_delay_minus_nominal
+  coefficients:
+    ript_gripper_delay: 1
+    ript_nominal: -1
+- name: ript_arm_gripper_interaction
+  coefficients:
+    ript_delay_two: 1
+    ript_nominal: 1
+    ript_arm_delay: -1
+    ript_gripper_delay: -1
+- name: arm_delay_ript_minus_sft
+  coefficients:
+    ript_arm_delay: 1
+    sft_arm_delay: -1
+- name: gripper_delay_ript_minus_sft
+  coefficients:
+    ript_gripper_delay: 1
+    sft_gripper_delay: -1

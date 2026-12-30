@@ -1,0 +1,18 @@
+output_root: outputs/latency/verification_20260924
+base_config: configs/feedback_revision/pilot.yaml
+suites: [libero_goal, libero_spatial]
+train_states: [20]
+val_states: [28]
+eval_states: [8]
+source_policies: [ript, sft]
+delay_steps: 2
+horizon: 64
+source_repeats: 1
+fork_repeats: 1
+input_repeats: 1
+eval_repeats: 1
+event: fixed_cut
+fixed_cut: 16
+lead_steps: 2
+record_observations: true
+seed: 20260924

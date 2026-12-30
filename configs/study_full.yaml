@@ -1,0 +1,5 @@
+extends: base.yaml
+name: study_full
+output_dir: outputs/study_full
+sampling:
+  top_k: 0

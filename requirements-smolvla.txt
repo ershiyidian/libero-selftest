@@ -1,0 +1,8 @@
+# Dependencies for SmolVLA-450M / LeRobot recovery fine-tuning and evaluation
+torch>=2.2
+torchvision
+transformers>=4.45
+safetensors>=0.4
+accelerate>=0.30
+einops
+lerobot

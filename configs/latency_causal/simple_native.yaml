@@ -1,0 +1,23 @@
+base: configs/latency_next/simple_oft_fixed.yaml
+name: simple_native_single_view
+output_root: outputs/latency_causal/simple_native_single_view
+num_images_in_input: 1
+author_native_deadline: 512
+native_deadline: 512
+models:
+  ript:
+    backend: simple_oft
+    checkpoint: checkpoints/oft/simple_ript
+    dtype: bfloat16
+    unnorm_key: libero_10_no_noops
+    do_sample: false
+    temperature: 1.0
+    num_images_in_input: 1
+  sft:
+    backend: simple_oft
+    checkpoint: checkpoints/oft/simple_sft
+    dtype: bfloat16
+    unnorm_key: libero_10_no_noops
+    do_sample: false
+    temperature: 1.0
+    num_images_in_input: 1

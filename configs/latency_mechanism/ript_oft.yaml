@@ -1,0 +1,5 @@
+base: configs/latency_next/ript_oft.yaml
+name: ript_oft_gain_m1
+output_root: outputs/latency_mechanism/ript_oft_gain
+seed: 20260925
+gpus: [0, 1]

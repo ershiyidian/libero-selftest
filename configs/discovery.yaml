@@ -1,0 +1,10 @@
+extends: base.yaml
+name: discovery
+output_dir: outputs/discovery
+state_ids: [25, 26, 27, 28]
+conditions:
+  - {name: nominal, friction_scale: 1.0, delay_steps: 0}
+sampling:
+  top_k: 0
+video:
+  state_ids: [25]

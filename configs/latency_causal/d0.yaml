@@ -1,0 +1,25 @@
+suite: libero_spatial
+checkpoint: checkpoints/LIBERO_SPATIAL_sft.pth
+public_checkpoint: checkpoints/LIBERO_SPATIAL_ript.pth
+data_root: cache/datasets
+output_root: outputs/latency_causal/d0
+seeds: [0, 1]
+gpus: [0, 1]
+outer_updates: 30
+checkpoint_interval: 1
+evaluation_updates: [0, 5, 10, 15, 20, 25, 30]
+official_script: external/ript-vla/scripts/quest/stage_3_ript/libero_spatial.sh
+training_rules:
+  dynamic_sampling: true
+  token_level_loss_average: true
+  ppo_epochs: 20
+  rloo_batch_size: 8
+  global_demonstration_batch: 180
+  ppo_batch_per_rank: 2
+  parallel_envs_per_rank: 4
+  rollout_per_environment: 48
+native_interpretation:
+  paired_all_ten_tasks: true
+  public_endpoint_evaluated_on_same_states: true
+  tolerance_percentage_points: 5
+  no_training_restart_to_obtain_positive_result: true

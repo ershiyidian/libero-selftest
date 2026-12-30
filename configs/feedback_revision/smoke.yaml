@@ -1,0 +1,36 @@
+output_root: outputs/feedback_revision/smoke
+base_config: configs/base.yaml
+train_states: [20]
+val_states: [28]
+eval_states: [8]
+train_histories_per_state: 1
+validation_histories_per_state: 1
+offset_delta: 0.01
+displacement_axis: [0.0, 1.0, 0.0]
+points: [-2, -1, 0, 1, 2]
+cut_step: 32
+pause_steps: 0
+delay_steps: 2
+repeats: 1
+teacher_suffix_repeats: 2
+seed: 20260922
+horizon: 64
+teacher_choice: sft
+eval_conditions: [continuous_100ms, x_minus, x_plus, appearance_nuisance]
+eval_policies: [ript, short]
+training:
+  updates: 3
+  batch_size: 2
+  data_seed: 1
+suites:
+  - name: libero_goal
+    task_id: 5
+    task_name: push_the_plate_to_the_front_of_the_stove
+    object: plate_1
+    checkpoints:
+      ript: checkpoints/LIBERO_GOAL_ript.pth
+      sft: checkpoints/LIBERO_GOAL_sft.pth
+      short: checkpoints/restored_v10_goal_short_seed000.pth
+    sources:
+      train: outputs/v10/sources_goal_train
+      validation: outputs/v10/sources_goal_validation

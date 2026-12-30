@@ -1,0 +1,89 @@
+\documentclass{article}
+\pagestyle{empty}
+\usepackage[paperwidth=13.97cm, paperheight=4.56cm, margin=0pt]{geometry}
+\usepackage[T1]{fontenc}
+\renewcommand{\rmdefault}{ptm}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+
+\newcommand{\fTitle}{\fontsize{8.0}{9.0}\selectfont\bfseries}
+\newcommand{\fSub}{\fontsize{7.4}{8.4}\selectfont\bfseries}
+\newcommand{\fBody}{\fontsize{7.0}{8.0}\selectfont}
+
+\definecolor{blackc}{HTML}{000000}
+\definecolor{blueD}{HTML}{1D4ED8}
+\definecolor{greenD}{HTML}{15803D}
+\definecolor{redD}{HTML}{B91C1C}
+\definecolor{redL}{HTML}{FEE2E2}
+
+\begin{document}
+\noindent
+\begin{tikzpicture}[x=1cm, y=1cm, >=Stealth]
+  % Shared horizontal legend AT THE VERY TOP (y = 4.30, wide breathing gap above titles!)
+  \begin{scope}[yshift=4.30cm]
+    \draw[blueD, line width=1.4pt] (1.45, 0) -- (1.97, 0);
+    \fill[blueD] (1.71, 0) circle (2.0pt);
+    \node[anchor=west, font=\fBody, text=blackc] at (2.05, 0) {Gated + gripper};
+
+    \draw[greenD, line width=1.2pt, dotted] (4.85, 0) -- (5.37, 0);
+    \fill[greenD] (5.04, -0.065) rectangle (5.18, 0.065);
+    \node[anchor=west, font=\fBody, text=blackc] at (5.45, 0) {Blend};
+
+    \draw[redD, line width=1.3pt, dashed] (7.45, 0) -- (7.97, 0);
+    \fill[redD] (7.71, 0.075) -- (7.64, -0.065) -- (7.78, -0.065) -- cycle;
+    \node[anchor=west, font=\fBody, text=blackc] at (8.05, 0) {Prefix};
+
+    \draw[blackc, line width=1.1pt, dash dot] (9.45, 0) -- (9.97, 0);
+    \fill[blackc] (9.71, 0.075) -- (9.645, 0) -- (9.71, -0.075) -- (9.775, 0) -- cycle;
+    \node[anchor=west, font=\fBody, text=blackc] at (10.05, 0) {Refresh};
+  \end{scope}
+
+  % Exact aligned panel titles at y = 3.74
+  \node[anchor=base west, inner sep=0pt, font=\fTitle, text=blackc]
+    at (1.36, 3.74) {(a) Grasp success under latency};
+  \node[anchor=base west, inner sep=0pt, font=\fTitle, text=blackc]
+    at (7.35, 3.74) {(b) Asynchronous queue under delay};
+
+  % Left Panel (a): Matplotlib plot flush left
+  \node[anchor=south west, inner sep=0pt] at (0.00, 0.14) {\includegraphics{fig02_panel_a.pdf}};
+
+  % Right Panel (b): Pure TikZ queue diagram ? ZERO dashed line overlap, ZERO bottom clipping!
+  \draw[blackc, line width=0.7pt, {Stealth[length=3.4pt, width=2.4pt]}-{Stealth[length=3.4pt, width=2.4pt]}]
+    (7.35, 3.22) -- (11.08, 3.22);
+  \node[anchor=south, font=\fBody\bfseries, text=blackc] at (9.215, 3.26) {Inference delay (6 cycles)};
+
+  % Vertical arrival line ends cleanly above bottom caption (y = 0.86..3.36)
+  \draw[blackc, line width=0.85pt, densely dashed] (11.11, 0.88) -- (11.11, 3.36);
+  \node[anchor=west, align=left, font=\fBody\bfseries, text=blackc] at (11.22, 3.22) {New chunk\\arrives};
+
+  % Track 1: Prefix (drop 6) ? Deep Red
+  \node[anchor=base west, font=\fSub, text=redD] at (7.35, 2.80) {Prefix removal ($k_0=6$)};
+  \foreach \i/\lbl in {0/7, 1/8}{
+    \fill[redD, rounded corners=1.0pt] (7.35+\i*0.63, 2.28) rectangle (7.91+\i*0.63, 2.70);
+    \node[anchor=center, font=\fSub, text=white] at (7.63+\i*0.63, 2.49) {\lbl};
+  }
+  \foreach \i in {2,3,4,5}{
+    \fill[redL, rounded corners=1.0pt] (7.35+\i*0.63, 2.28) rectangle (7.91+\i*0.63, 2.70);
+    \draw[redD, line width=0.6pt, densely dashed, rounded corners=1.0pt]
+      (7.35+\i*0.63, 2.28) rectangle (7.91+\i*0.63, 2.70);
+    \node[anchor=center, font=\fBody\bfseries, text=redD] at (7.63+\i*0.63, 2.49) {--};
+  }
+  % Cleanly left of dashed line x=11.11! (centered under the 4 empty boxes [8.61..11.06] -> x=9.83, short text!)
+  \node[anchor=north, font=\fBody\bfseries, text=redD] at (9.83, 2.22) {4 empty cycles};
+  \node[anchor=west, font=\fBody\bfseries, text=redD]  at (11.24, 2.49) {2 actions};
+
+  % Track 2: Anchor + Gated Blend ? Deep Blue
+  \node[anchor=base west, font=\fSub, text=blueD] at (7.35, 1.50) {Motion-dependent target correction};
+  \foreach \i in {0,1,2,3,4,5,6,7}{
+    \pgfmathtruncatemacro{\n}{\i+1}
+    \fill[blueD, rounded corners=1.0pt] (7.35+\i*0.63, 0.96) rectangle (7.91+\i*0.63, 1.38);
+    \node[anchor=center, font=\fSub, text=white] at (7.63+\i*0.63, 1.17) {\n};
+  }
+  \node[anchor=west, font=\fBody\bfseries, text=blueD] at (12.44, 1.17) {8/8 actions};
+  % Generous bottom clearance: baseline at y = 0.42 (0.42 cm = 12 pt above bottom edge!)
+  \node[anchor=base west, font=\fBody, text=blackc] at (7.35, 0.44) {All eight actions remain available};
+\end{tikzpicture}
+\end{document}

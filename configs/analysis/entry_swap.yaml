@@ -1,0 +1,128 @@
+project_root: ../..
+output_dir: outputs/v2/contrasts/entry_swap
+bootstrap_samples: 10000
+seed: 917
+require_initial_arrays: true
+task_ids:
+- 0
+- 2
+state_ids:
+- 0
+- 1
+- 2
+- 3
+- 4
+- 5
+- 6
+- 7
+repeat_ids:
+- 0
+- 1
+- 2
+- 3
+- 4
+- 5
+- 6
+- 7
+cells:
+  sft_nominal_own:
+    run: outputs/interventions
+    where:
+      checkpoint: sft
+      condition: nominal
+      intervention: free
+  sft_nominal_peer:
+    run: outputs/v2/entry_swap
+    where:
+      checkpoint: sft
+      condition: nominal
+      intervention: peer_entry
+  ript_nominal_own:
+    run: outputs/interventions
+    where:
+      checkpoint: ript
+      condition: nominal
+      intervention: free
+  ript_nominal_peer:
+    run: outputs/v2/entry_swap
+    where:
+      checkpoint: ript
+      condition: nominal
+      intervention: peer_entry
+  sft_delay_two_own:
+    run: outputs/v2/interventions_delay2
+    where:
+      checkpoint: sft
+      condition: delay_two
+      intervention: free
+  sft_delay_two_peer:
+    run: outputs/v2/entry_swap
+    where:
+      checkpoint: sft
+      condition: delay_two
+      intervention: peer_entry
+  ript_delay_two_own:
+    run: outputs/v2/interventions_delay2
+    where:
+      checkpoint: ript
+      condition: delay_two
+      intervention: free
+  ript_delay_two_peer:
+    run: outputs/v2/entry_swap
+    where:
+      checkpoint: ript
+      condition: delay_two
+      intervention: peer_entry
+contrasts:
+- name: sft_nominal_peer_minus_own
+  coefficients:
+    sft_nominal_peer: 1
+    sft_nominal_own: -1
+- name: ript_nominal_peer_minus_own
+  coefficients:
+    ript_nominal_peer: 1
+    ript_nominal_own: -1
+- name: nominal_entry_distribution_main_effect_R_minus_S
+  coefficients:
+    sft_nominal_peer: 0.5
+    sft_nominal_own: -0.5
+    ript_nominal_own: 0.5
+    ript_nominal_peer: -0.5
+- name: nominal_continuation_main_effect_R_minus_S
+  coefficients:
+    ript_nominal_peer: 0.5
+    sft_nominal_own: -0.5
+    ript_nominal_own: 0.5
+    sft_nominal_peer: -0.5
+- name: nominal_entry_continuation_interaction
+  coefficients:
+    ript_nominal_own: 1
+    ript_nominal_peer: -1
+    sft_nominal_peer: -1
+    sft_nominal_own: 1
+- name: sft_delay_two_peer_minus_own
+  coefficients:
+    sft_delay_two_peer: 1
+    sft_delay_two_own: -1
+- name: ript_delay_two_peer_minus_own
+  coefficients:
+    ript_delay_two_peer: 1
+    ript_delay_two_own: -1
+- name: delay_two_entry_distribution_main_effect_R_minus_S
+  coefficients:
+    sft_delay_two_peer: 0.5
+    sft_delay_two_own: -0.5
+    ript_delay_two_own: 0.5
+    ript_delay_two_peer: -0.5
+- name: delay_two_continuation_main_effect_R_minus_S
+  coefficients:
+    ript_delay_two_peer: 0.5
+    sft_delay_two_own: -0.5
+    ript_delay_two_own: 0.5
+    sft_delay_two_peer: -0.5
+- name: delay_two_entry_continuation_interaction
+  coefficients:
+    ript_delay_two_own: 1
+    ript_delay_two_peer: -1
+    sft_delay_two_peer: -1
+    sft_delay_two_own: 1

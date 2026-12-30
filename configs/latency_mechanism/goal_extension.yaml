@@ -1,0 +1,13 @@
+base: configs/latency_next/quest.yaml
+name: contact_goal_extension_m1
+output_root: outputs/latency_mechanism/goal_extension
+state_root: outputs/latency_mechanism/initial_states_m1
+calibration_file: outputs/latency_mechanism/study_m1/calibration.json
+seed: 20260927
+screen_count: 64
+confirm_count: 96
+gpus: [0, 1]
+tasks:
+  - {suite: libero_goal, task_id: 0, role: extension, calibration_from: libero_goal_t05}
+  - {suite: libero_goal, task_id: 7, role: extension, calibration_from: libero_goal_t05}
+  - {suite: libero_goal, task_id: 8, role: extension, calibration_from: libero_goal_t05}

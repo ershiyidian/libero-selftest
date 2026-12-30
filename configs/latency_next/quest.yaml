@@ -1,0 +1,20 @@
+name: quest_latency_next
+family: quest
+base_config: configs/base.yaml
+output_root: outputs/latency_next/quest
+state_root: outputs/latency_next/initial_states
+seed: 20260925
+horizon: 600
+screen_count: 16
+confirm_count: 96
+image_size: 128
+settle_steps: 10
+tasks:
+  - {suite: libero_spatial, task_id: 0, role: primary}
+  - {suite: libero_spatial, task_id: 2, role: primary}
+  - {suite: libero_goal, task_id: 5, role: control}
+models:
+  ript:
+    checkpoint: checkpoints/LIBERO_{suite_upper}_ript.pth
+  sft:
+    checkpoint: checkpoints/LIBERO_{suite_upper}_sft.pth

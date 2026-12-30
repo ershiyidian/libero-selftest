@@ -1,0 +1,3 @@
+extends: base.yaml
+name: local_training
+output_dir: outputs/local_training

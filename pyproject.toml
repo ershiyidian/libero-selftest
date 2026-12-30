@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "libero-selftest"
+version = "1.0.0"
+description = "Code and evaluation protocols for When to Revisit a Decision: Feedback and Revision in Action-Chunked Manipulation"
+readme = "README.md"
+license = { text = "LicenseRef-MITNC-1.0" }
+requires-python = ">=3.10"
+authors = [
+    { name = "Qiancheng Zhou", email = "zhou_3721@shu.edu.cn" },
+]
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "matplotlib>=3.7",
+    "Pillow>=10.0",
+    "h5py>=3.9",
+    "PyYAML>=6.0",
+    "pandas>=2.0",
+    "pyarrow>=14.0",
+    "tqdm>=4.65",
+    "psutil>=5.9",
+    "huggingface_hub>=0.23",
+]
+
+[project.optional-dependencies]
+test = [
+    "pytest>=8.0",
+    "torch>=2.2",
+]
+sim = [
+    "mujoco>=3.0",
+    "robosuite",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["vla_branch_lab*", "vla_followup*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

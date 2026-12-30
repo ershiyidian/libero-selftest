@@ -1,0 +1,7 @@
+extends: interventions.yaml
+name: interventions_robust
+output_dir: outputs/interventions_robust
+conditions:
+  - {name: nominal, friction_scale: 1.0, delay_steps: 0}
+  - {name: friction_low, friction_scale: 0.8, delay_steps: 0}
+  - {name: delay_two, friction_scale: 1.0, delay_steps: 2}

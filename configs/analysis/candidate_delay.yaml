@@ -1,0 +1,124 @@
+project_root: ../..
+output_dir: outputs/v2/contrasts/candidate_delay
+bootstrap_samples: 10000
+seed: 917
+require_initial_arrays: true
+task_ids:
+- 0
+- 2
+state_ids:
+- 0
+- 1
+- 2
+- 3
+- 4
+- 5
+- 6
+- 7
+repeat_ids:
+- 0
+- 1
+- 2
+- 3
+- 4
+- 5
+- 6
+- 7
+cells:
+  sft_nominal_free:
+    run: outputs/interventions
+    where:
+      checkpoint: sft
+      condition: nominal
+      intervention: free
+  sft_nominal_first_argmax:
+    run: outputs/interventions
+    where:
+      checkpoint: sft
+      condition: nominal
+      intervention: first_argmax
+  sft_nominal_candidate_0:
+    run: outputs/interventions
+    where:
+      checkpoint: sft
+      condition: nominal
+      intervention: candidate_0
+  sft_delay_two_free:
+    run: outputs/v2/interventions_delay2
+    where:
+      checkpoint: sft
+      condition: delay_two
+      intervention: free
+  sft_delay_two_first_argmax:
+    run: outputs/v2/interventions_delay2
+    where:
+      checkpoint: sft
+      condition: delay_two
+      intervention: first_argmax
+  sft_delay_two_candidate_0:
+    run: outputs/v2/interventions_delay2
+    where:
+      checkpoint: sft
+      condition: delay_two
+      intervention: candidate_0
+  ript_nominal_free:
+    run: outputs/interventions
+    where:
+      checkpoint: ript
+      condition: nominal
+      intervention: free
+  ript_nominal_first_argmax:
+    run: outputs/interventions
+    where:
+      checkpoint: ript
+      condition: nominal
+      intervention: first_argmax
+  ript_nominal_candidate_0:
+    run: outputs/interventions
+    where:
+      checkpoint: ript
+      condition: nominal
+      intervention: candidate_0
+  ript_delay_two_free:
+    run: outputs/v2/interventions_delay2
+    where:
+      checkpoint: ript
+      condition: delay_two
+      intervention: free
+  ript_delay_two_first_argmax:
+    run: outputs/v2/interventions_delay2
+    where:
+      checkpoint: ript
+      condition: delay_two
+      intervention: first_argmax
+  ript_delay_two_candidate_0:
+    run: outputs/v2/interventions_delay2
+    where:
+      checkpoint: ript
+      condition: delay_two
+      intervention: candidate_0
+contrasts:
+- name: sft_first_argmax_delay_interaction
+  coefficients:
+    sft_delay_two_first_argmax: 1
+    sft_delay_two_free: -1
+    sft_nominal_first_argmax: -1
+    sft_nominal_free: 1
+- name: sft_candidate_0_delay_interaction
+  coefficients:
+    sft_delay_two_candidate_0: 1
+    sft_delay_two_free: -1
+    sft_nominal_candidate_0: -1
+    sft_nominal_free: 1
+- name: ript_first_argmax_delay_interaction
+  coefficients:
+    ript_delay_two_first_argmax: 1
+    ript_delay_two_free: -1
+    ript_nominal_first_argmax: -1
+    ript_nominal_free: 1
+- name: ript_candidate_0_delay_interaction
+  coefficients:
+    ript_delay_two_candidate_0: 1
+    ript_delay_two_free: -1
+    ript_nominal_candidate_0: -1
+    ript_nominal_free: 1

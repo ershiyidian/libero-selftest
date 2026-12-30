@@ -1,0 +1,48 @@
+name: simple_oft_latency
+family: oft
+base_config: configs/base.yaml
+output_root: outputs/latency_next/simple_oft
+state_root: outputs/latency_next/unused_oft_states
+seed: 20260925
+horizon: 600
+image_size: 256
+settle_steps: 10
+benchmark_states: [0,1,2,3,4,5,6,7]
+simple_code_root: external/SimpleVLA-RL
+tasks:
+  - {suite: libero_10, task_id: 0, role: primary}
+  - {suite: libero_10, task_id: 1, role: primary}
+  - {suite: libero_10, task_id: 2, role: primary}
+  - {suite: libero_10, task_id: 3, role: primary}
+  - {suite: libero_10, task_id: 4, role: primary}
+  - {suite: libero_10, task_id: 5, role: primary}
+  - {suite: libero_10, task_id: 6, role: primary}
+  - {suite: libero_10, task_id: 7, role: primary}
+  - {suite: libero_10, task_id: 8, role: primary}
+  - {suite: libero_10, task_id: 9, role: primary}
+models:
+  ript:
+    backend: simple_oft
+    checkpoint: checkpoints/oft/simple_ript
+    dtype: bfloat16
+    unnorm_key: libero_10_no_noops
+    do_sample: false
+    temperature: 1.0
+  sft:
+    backend: simple_oft
+    checkpoint: checkpoints/oft/simple_sft
+    dtype: bfloat16
+    unnorm_key: libero_10_no_noops
+    do_sample: false
+    temperature: 1.0
+downloads:
+  - repo: Haozhan72/Openvla-oft-SFT-libero10-traj1
+    revision: main
+    local_dir: checkpoints/oft/simple_sft
+    patterns: ['*']
+    required: [config.json, modeling_prismatic.py, dataset_statistics.json, model.safetensors.index.json]
+  - repo: Haozhan72/openvla-oft-libero10-traj1-rl
+    revision: main
+    local_dir: checkpoints/oft/simple_ript
+    patterns: ['*']
+    required: [config.json, modeling_prismatic.py, dataset_statistics.json, model.safetensors.index.json]
